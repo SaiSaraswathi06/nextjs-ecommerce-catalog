@@ -1,7 +1,13 @@
-import type { NextConfig } from "next";
+import { defineConfig } from "prisma/config";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+export default defineConfig({
+  schema: "prisma/schema.prisma",
 
-export default nextConfig;
+  migrate: {
+    databaseUrl: process.env.DATABASE_URL,
+  },
+
+  migrations: {
+    seed: "node prisma/seed.js",
+  },
+});
